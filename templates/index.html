@@ -46,6 +46,15 @@
             </div>
             
             <div class="header-actions">
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="themeToggle" title="Toggle Light/Dark Theme">
+                        <input type="checkbox" id="themeToggle">
+                        <div class="slider round">
+                            <i class="fa-solid fa-moon icon-moon"></i>
+                            <i class="fa-solid fa-sun icon-sun"></i>
+                        </div>
+                    </label>
+                </div>
                 <div class="status-indicator" id="statusIndicator">
                     <span class="status-dot"></span>
                     <span id="statusText">Loading...</span>
@@ -85,6 +94,9 @@
                         </button>
                         <button id="clearSelectionBtn" class="btn btn-secondary btn-block" disabled>
                             <i class="fa-solid fa-xmark"></i> Clear Selection
+                        </button>
+                        <button id="exportCsvBtn" class="btn btn-secondary btn-block" title="Export selected or filtered updates to CSV">
+                            <i class="fa-solid fa-file-csv"></i> Export to CSV
                         </button>
                     </div>
                 </div>

@@ -16,6 +16,8 @@ const categoryFiltersContainer = document.getElementById('categoryFilters');
 const selectionSummary = document.getElementById('selectionSummary');
 const tweetSelectedBtn = document.getElementById('tweetSelectedBtn');
 const clearSelectionBtn = document.getElementById('clearSelectionBtn');
+const exportCsvBtn = document.getElementById('exportCsvBtn');
+const themeToggle = document.getElementById('themeToggle');
 const loadingState = document.getElementById('loadingState');
 const errorState = document.getElementById('errorState');
 const errorMessage = document.getElementById('errorMessage');
@@ -52,12 +54,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Selection management actions
     tweetSelectedBtn.addEventListener('click', openMultiTweetComposer);
     clearSelectionBtn.addEventListener('click', clearSelection);
+    exportCsvBtn.addEventListener('click', exportToCSV);
     
     // Modal actions
     closeModalBtn.addEventListener('click', closeComposer);
     cancelTweetBtn.addEventListener('click', closeComposer);
     publishTweetBtn.addEventListener('click', publishTweet);
     tweetContent.addEventListener('input', updateCharCount);
+    
+    // Theme toggle action
+    themeToggle.addEventListener('change', handleThemeToggle);
+    initializeTheme();
 });
 
 // --- API & Data Fetching ---
@@ -576,4 +583,87 @@ function showToast(message, type = 'success') {
     toastTimeout = setTimeout(() => {
         toast.style.display = 'none';
     }, 4000);
+}
+
+// --- CSV Export Utility ---
+function exportToCSV() {
+    let updatesToExport = [];
+    
+    if (selectedUpdateIds.size > 0) {
+        updatesToExport = flatUpdates.filter(u => selectedUpdateIds.has(u.id));
+    } else {
+        // Fallback to currently filtered updates
+        updatesToExport = flatUpdates.filter(update => {
+            const matchesCategory = activeCategories.size === 0 || activeCategories.has(update.type);
+            const matchesSearch = searchQuery === '' || 
+                                  update.plainText.toLowerCase().includes(searchQuery) ||
+                                  update.type.toLowerCase().includes(searchQuery) ||
+                                  update.date.toLowerCase().includes(searchQuery);
+            return matchesCategory && matchesSearch;
+        });
+    }
+    
+    if (updatesToExport.length === 0) {
+        showToast('No updates available to export', 'warning');
+        return;
+    }
+    
+    const headers = ['Date', 'Category', 'Description', 'Link'];
+    const csvRows = [headers.join(',')];
+    
+    updatesToExport.forEach(update => {
+        const row = [
+            escapeCSV(update.date),
+            escapeCSV(update.type),
+            escapeCSV(update.plainText),
+            escapeCSV(update.link)
+        ];
+        csvRows.push(row.join(','));
+    });
+    
+    const csvContent = csvRows.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    
+    link.setAttribute("href", url);
+    link.setAttribute("download", `bigquery_release_notes_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    showToast(`Exported ${updatesToExport.length} updates to CSV!`);
+}
+
+function escapeCSV(val) {
+    if (val === undefined || val === null) return '';
+    let stringVal = String(val);
+    stringVal = stringVal.replace(/"/g, '""');
+    if (stringVal.includes(',') || stringVal.includes('"') || stringVal.includes('\n') || stringVal.includes('\r')) {
+        stringVal = `"${stringVal}"`;
+    }
+    return stringVal;
+}
+
+// --- Theme Toggle ---
+function handleThemeToggle() {
+    if (themeToggle.checked) {
+        document.body.classList.add('light-mode');
+        localStorage.setItem('theme', 'light');
+    } else {
+        document.body.classList.remove('light-mode');
+        localStorage.setItem('theme', 'dark');
+    }
+}
+
+function initializeTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+        themeToggle.checked = true;
+        document.body.classList.add('light-mode');
+    } else {
+        themeToggle.checked = false;
+        document.body.classList.remove('light-mode');
+    }
 }

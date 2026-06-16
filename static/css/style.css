@@ -989,3 +989,236 @@ body {
         justify-content: space-between;
     }
 }
+
+/* --- Theme Toggle Switch --- */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    margin-right: 5px;
+}
+
+.theme-switch {
+    display: inline-block;
+    height: 28px;
+    position: relative;
+    width: 54px;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.slider {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider:before {
+    background-color: var(--primary-blue);
+    bottom: 3px;
+    content: "";
+    height: 20px;
+    left: 4px;
+    position: absolute;
+    transition: 0.4s;
+    width: 20px;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 0 8px var(--primary-blue);
+}
+
+input:checked + .slider {
+    background-color: rgba(0, 180, 216, 0.15);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+    background-color: #0077b6;
+    box-shadow: 0 0 8px #0077b6;
+}
+
+.slider i {
+    font-size: 0.8rem;
+    z-index: 1;
+    transition: color 0.3s;
+}
+
+.icon-moon {
+    color: var(--primary-blue);
+}
+
+.icon-sun {
+    color: var(--text-muted);
+}
+
+input:checked + .slider .icon-moon {
+    color: var(--text-muted);
+}
+
+input:checked + .slider .icon-sun {
+    color: #ffd166;
+}
+
+/* --- Light Mode Scheme Overrides --- */
+body.light-mode {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    background-image: 
+        radial-gradient(at 10% 20%, rgba(0, 180, 216, 0.04) 0px, transparent 50%),
+        radial-gradient(at 90% 80%, rgba(79, 172, 254, 0.04) 0px, transparent 50%);
+    
+    --bg-main: #f1f5f9;
+    --bg-card: rgba(255, 255, 255, 0.75);
+    --bg-card-hover: rgba(255, 255, 255, 0.95);
+    --border-color: rgba(15, 23, 42, 0.08);
+    --border-accent: rgba(0, 180, 216, 0.25);
+    --border-accent-hover: rgba(0, 180, 216, 0.5);
+    
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    
+    /* Category Badges for Light Mode - higher contrast */
+    --badge-feature-bg: rgba(5, 150, 105, 0.08);
+    --badge-feature-text: #047857;
+    --badge-feature-border: rgba(5, 150, 105, 0.25);
+    
+    --badge-issue-bg: rgba(220, 38, 38, 0.08);
+    --badge-issue-text: #b91c1c;
+    --badge-issue-border: rgba(220, 38, 38, 0.25);
+    
+    --badge-deprecation-bg: rgba(217, 119, 6, 0.08);
+    --badge-deprecation-text: #b45309;
+    --badge-deprecation-border: rgba(217, 119, 6, 0.25);
+    
+    --badge-general-bg: rgba(3, 105, 161, 0.08);
+    --badge-general-text: #0369a1;
+    --badge-general-border: rgba(3, 105, 161, 0.25);
+}
+
+body.light-mode .app-header {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .sidebar-section {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+body.light-mode .search-wrapper input {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+body.light-mode .search-wrapper input:focus {
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.15);
+}
+
+body.light-mode .filter-item {
+    background: rgba(0, 0, 0, 0.015);
+}
+
+body.light-mode .filter-item:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .filter-item.active {
+    background: rgba(0, 180, 216, 0.06);
+}
+
+body.light-mode .filter-count {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .status-indicator {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .update-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06), 0 0 15px rgba(0, 180, 216, 0.03);
+}
+
+body.light-mode .update-card.selected {
+    background: rgba(0, 180, 216, 0.02);
+}
+
+body.light-mode .update-card.selected .card-checkbox {
+    color: #fff;
+}
+
+body.light-mode .filter-checkbox i {
+    color: #fff;
+}
+
+body.light-mode .btn-secondary {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .icon-btn {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .icon-btn:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+/* Modals Light Mode */
+body.light-mode .modal-backdrop {
+    background: rgba(15, 23, 42, 0.4);
+}
+
+body.light-mode .modal-card {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 0 25px rgba(0, 180, 216, 0.05);
+}
+
+body.light-mode .tweet-editor-wrapper textarea {
+    background: rgba(0, 0, 0, 0.015);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #0f172a;
+}
+
+body.light-mode .tweet-editor-wrapper textarea:focus {
+    border-color: var(--accent-x);
+    box-shadow: 0 0 10px rgba(29, 161, 242, 0.15);
+}
+
+body.light-mode .modal-footer {
+    background: rgba(0, 0, 0, 0.01);
+    border-color: rgba(15, 23, 42, 0.06);
+}
+
+body.light-mode .toast {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08), 0 0 10px rgba(0, 180, 216, 0.1);
+}
+
+body.light-mode .update-description code {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.06);
+    color: #b45309;
+}
